@@ -363,7 +363,7 @@ html, body { background: var(--foundation); }
   color: var(--text);
   margin-bottom: 36px;
 }
-.logo .mark { width: 30px; height: 30px; flex: none; color: var(--horizon); }
+.logo .mark { width: 30px; height: 30px; flex: none; object-fit: contain; }
 
 .title-footer {
   font-size: var(--fs-small);

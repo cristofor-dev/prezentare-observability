@@ -13,11 +13,11 @@ navigabile cu săgeata jos, nu stânga/dreapta.
 
 ## 0. Titlu
 
-- Logo: marcă circulară (SVG) + „Computacenter Romania" — după modelul templateului Computacenter
+- Logo: `logo-cc.png` (sigla reală Computacenter, versiune albă — pentru fundal dark/gradient) + „Computacenter Romania"
 - Kicker: `Internship · Ai x DevOps`
 - Titlu: **Observability**
 - Subtitlu: De ce trebuie să știm ce se întâmplă în aplicațiile noastre
-- Footer: `Internship AI x DevOps · 13 august 2026` — placeholder, editează cu nume/rol prezentator dacă vrei
+- Footer: `Cristian Roșu · DevOps Engineer · 13.08.2026`
 - Notițe vorbitor: Introducere scurtă — cine ești, de ce contează subiectul ăsta pentru ei ca dezvoltatori juniori.
 
 ## 1. Agendă
