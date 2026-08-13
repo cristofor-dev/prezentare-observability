@@ -1,0 +1,372 @@
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ===========================================================================
+   DESIGN TOKENS — Computacenter application palette (exact spec values).
+   Mirrors the CC Presentation Template artifact. Do not invent colours.
+   =========================================================================== */
+:root {
+  /* Primary blues */
+  --heritage: #0D21A0;
+  --foundation: #011749;
+  --horizon: #49ABEB;
+  --cloud: #FAFAFF;
+
+  /* Accent / signal */
+  --united-red: #F12938;
+  --neural-purple: #8459E2;
+  --circuit-green: #54C664;
+  --fibre-orange: #FF7900;
+  --voltage-yellow: #EABE42;
+
+  /* Operational greys */
+  --grey-1: #2A2A2B;
+  --grey-2: #494B4D;
+  --grey-3: #8C8D8F;
+  --grey-4: #C3C7CC;
+  --grey-5: #D6DCE3;
+  --grey-6: #EDF2F8;
+
+  /* Fonts */
+  --r-heading-font: 'Albert Sans', system-ui, sans-serif;
+  --r-main-font: 'Albert Sans', system-ui, sans-serif;
+  --r-code-font: 'JetBrains Mono', monospace;
+
+  /* Presentation type scale — exact clamp() values from the CC template. */
+  --fs-display: clamp(48px, 6vw, 88px);
+  --fs-h1: clamp(34px, 4.4vw, 60px);
+  --fs-h2: clamp(26px, 3vw, 40px);
+  --fs-h3: clamp(20px, 2vw, 26px);
+  --fs-body: clamp(17px, 1.5vw, 21px);
+  --fs-small: 14px;
+  --fs-card-p: clamp(15px, 1.3vw, 17px);
+  --fs-lead: clamp(20px, 2.2vw, 30px);
+  --fs-code: clamp(14px, 1.2vw, 17px);
+
+  --r-main-font-size: var(--fs-body);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Shadows — foundation-blue tinted, never generic black */
+  --shadow-sm: 0 1px 2px rgba(1, 23, 73, .06);
+  --shadow-md: 0 4px 12px rgba(1, 23, 73, .08);
+  --shadow-lg: 0 12px 32px rgba(1, 23, 73, .12);
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* ── Semantic accent slots used by every SVG diagram (unchanged markup) ──
+     Dark/gradient default = raw brand colour (pops on navy).
+     Light slides override these below with the badge-safe darker shade. */
+  --cyan: var(--horizon);
+  --violet: var(--neural-purple);
+  --pink: var(--fibre-orange);
+  --amber: var(--voltage-yellow);
+  --green: var(--circuit-green);
+  --red: var(--united-red);
+}
+
+html, body { background: var(--foundation); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.reveal { font-family: var(--r-main-font); }
+.reveal .slides { text-align: left; }
+
+
+.reveal .slides section {
+  text-align: left;
+  padding: 0 14px;
+  color: var(--text);
+}
+
+/* ===========================================================================
+   THEME SCOPES — every slide carries one of these three classes.
+   All descendant components (cards, kickers, SVG icons via var(--cyan) etc.)
+   pick up the right palette automatically through the CSS cascade.
+   =========================================================================== */
+.reveal .slides section.light {
+  --surface: var(--cloud);
+  --surface-strong: var(--grey-6);
+  --border: var(--grey-6);
+  --text: var(--grey-1);
+  --text-dim: var(--grey-2);
+  --text-faint: var(--grey-4);
+  --heading-color: var(--heritage);
+  --h3-color: var(--foundation);
+  --kicker-color: var(--heritage);
+  --strong-color: var(--heritage);
+
+  --cyan: #2E8BC9;
+  --violet: #4A2496;
+  --pink: #B45500;
+  --amber: #96700D;
+  --green: #3A9B4A;
+  --red: #C4202D;
+}
+
+.reveal .slides section.dark,
+.reveal .slides section.gradient {
+  --surface: rgba(255, 255, 255, .06);
+  --surface-strong: rgba(255, 255, 255, .10);
+  --border: rgba(255, 255, 255, .14);
+  --text: var(--cloud);
+  --text-dim: rgba(250, 250, 255, .78);
+  --text-faint: rgba(250, 250, 255, .42);
+  --heading-color: var(--cloud);
+  --h3-color: var(--horizon);
+  --kicker-color: var(--horizon);
+  --strong-color: var(--horizon);
+
+  --cyan: var(--horizon);
+  --violet: var(--neural-purple);
+  --pink: var(--fibre-orange);
+  --amber: var(--voltage-yellow);
+  --green: var(--circuit-green);
+  --red: var(--united-red);
+}
+
+/* ---------- typography ---------- */
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: var(--r-heading-font);
+  text-transform: none;
+  letter-spacing: -.01em;
+  text-align: left;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.reveal h2 { font-size: var(--fs-h2); margin-bottom: .5em; }
+.reveal h1 { font-size: var(--fs-display); line-height: 1.04; letter-spacing: -.02em; }
+.reveal h3 { font-size: var(--fs-h3); font-weight: 600; color: var(--h3-color); }
+
+.reveal p { font-size: var(--fs-body); line-height: 1.55; color: var(--text); }
+.reveal .subtitle { color: var(--text-dim); font-size: var(--fs-body); font-weight: 500; }
+
+.reveal strong { font-weight: 600; color: var(--strong-color); }
+
+.grad-text {
+  background: linear-gradient(90deg, var(--heritage), var(--horizon));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.reveal .slides section.dark .grad-text,
+.reveal .slides section.gradient .grad-text {
+  background: linear-gradient(90deg, var(--cloud), var(--horizon));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.kicker {
+  display: inline-block;
+  font-family: var(--r-code-font);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--kicker-color);
+  margin-bottom: 22px;
+}
+
+/* ---------- lists (Computacenter "tick" style — dash marker, no bullet dot) ---------- */
+.reveal ul, .reveal ol { display: block; margin-left: 0; list-style: none; }
+.reveal ul li {
+  position: relative;
+  padding-left: 34px;
+  margin-bottom: .5em;
+  line-height: 1.45;
+}
+.reveal ul li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .62em;
+  width: 16px; height: 2px;
+  background: var(--kicker-color);
+}
+.reveal ol { margin-left: 1.1em; }
+.reveal ol li { list-style: decimal; margin-bottom: .45em; line-height: 1.4; }
+
+/* ---------- cards & grids ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 26px 28px;
+}
+
+.grid { display: grid; gap: 20px; margin-top: 20px; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.card h3 { font-size: var(--fs-h3); margin: 14px 0 8px; color: var(--h3-color); }
+.card p, .card li { font-size: var(--fs-card-p); color: var(--text-dim); margin-bottom: 0; padding-left: 0; }
+.card p::before, .card li::before { display: none; }
+.card .icon { width: 42px; height: 42px; }
+
+/* ---------- icons (stroke style) ---------- */
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.icon.cyan   { color: var(--cyan); }
+.icon.violet { color: var(--violet); }
+.icon.pink   { color: var(--pink); }
+.icon.green  { color: var(--green); }
+.icon.amber  { color: var(--amber); }
+.icon.red    { color: var(--red); }
+.icon.dim    { color: var(--text-faint); }
+
+/* ---------- diagram canvas ---------- */
+.diagram { width: 100%; margin-top: 10px; }
+.diagram text { font-family: var(--r-main-font); fill: var(--text); }
+.diagram .label { font-size: 22px; font-weight: 600; }
+.diagram .sub { font-size: 17px; fill: var(--text-dim); }
+.diagram .mono { font-family: var(--r-code-font); font-size: 16px; fill: var(--text-dim); }
+.diagram .box {
+  fill: var(--surface-strong);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+.diagram .box.cyan   { stroke: var(--cyan); }
+.diagram .box.violet { stroke: var(--violet); }
+.diagram .box.pink   { stroke: var(--pink); }
+.diagram .arrow {
+  stroke: var(--text-faint);
+  stroke-width: 2;
+  fill: none;
+}
+
+/* ---------- stepper (numbered flow) ---------- */
+.stepper { display: flex; flex-direction: column; gap: 0; margin-top: 24px; }
+.step { display: flex; align-items: flex-start; gap: 20px; position: relative; padding-bottom: 26px; }
+.step:last-child { padding-bottom: 0; }
+.step::before {
+  content: "";
+  position: absolute;
+  left: 21px; top: 44px; bottom: 0;
+  width: 2px;
+  background: linear-gradient(var(--border), transparent);
+}
+.step:last-child::before { display: none; }
+.step-num {
+  flex: none;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--r-heading-font);
+  font-weight: 700;
+  color: var(--heading-color);
+  font-size: var(--fs-h3);
+}
+.step-text { font-size: var(--fs-body); padding-top: 8px; color: var(--text); }
+
+/* ---------- timeline ---------- */
+.timeline { width: 100%; margin-top: 26px; }
+.timeline .track { stroke: var(--border); stroke-width: 3; }
+.timeline .node circle { fill: var(--surface-strong); stroke: var(--text-faint); stroke-width: 2.5; }
+.timeline .node text { fill: var(--text-faint); font-size: 17px; font-family: var(--r-code-font); }
+.timeline .node.active circle {
+  fill: var(--cyan); stroke: var(--cyan);
+  filter: drop-shadow(0 0 8px rgba(73, 171, 235, .55));
+}
+.timeline .node.active text { fill: var(--text); font-weight: 700; }
+.timeline .node.past circle { fill: var(--surface-strong); stroke: var(--cyan); opacity: .65; }
+
+/* ---------- terminal / log card (always dark, per spec) ---------- */
+.terminal {
+  background: #02103A;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  margin-top: 18px;
+  font-family: var(--r-code-font);
+  font-size: var(--fs-code);
+  color: #E7ECFF;
+  box-shadow: var(--shadow-md);
+}
+.terminal .dots { display: flex; gap: 6px; margin-bottom: 12px; }
+.terminal .dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: rgba(255,255,255,.3); }
+.terminal pre { margin: 0; white-space: pre-wrap; font-family: inherit; font-size: inherit; color: inherit; line-height: 1.6; }
+.terminal strong { color: var(--horizon); font-weight: 700; }
+.terminal .g { color: rgba(231, 236, 255, .45); }
+
+/* ---------- badges (Computacenter spec: pill, sentence case, ~12% fill) ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid;
+  margin-right: 8px;
+}
+.badge.green  { background: rgba(84, 198, 100, .12);  border-color: #3A9B4A; color: #3A9B4A; }
+.badge.red    { background: rgba(241, 41, 56, .12);   border-color: #C4202D; color: #C4202D; }
+.badge.blue   { background: rgba(73, 171, 235, .12);  border-color: #2E8BC9; color: #2E8BC9; }
+.badge.purple { background: rgba(132, 89, 226, .12);  border-color: #4A2496; color: #4A2496; }
+.badge.orange { background: rgba(255, 121, 0, .12);   border-color: #B45500; color: #B45500; }
+
+/* ---------- comparison table ---------- */
+.reveal table {
+  font-size: var(--fs-card-p);
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.reveal table th {
+  background: var(--surface-strong);
+  color: var(--heading-color);
+  font-family: var(--r-heading-font);
+  text-align: left;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.reveal table td {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+}
+.reveal table tr:last-child td { border-bottom: none; }
+
+/* ---------- section dividers / title / final ---------- */
+.title-slide { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+.title-slide h1 { margin-bottom: .15em; }
+.title-slide .subtitle { font-size: var(--fs-body); margin-top: 6px; }
+.title-orbit { position: absolute; right: 4%; top: 50%; transform: translateY(-50%); opacity: .9; }
+
+.center-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; height: 100%; }
+.big-statement, .lead {
+  font-size: var(--fs-lead);
+  font-family: var(--r-heading-font);
+  font-weight: 500;
+  line-height: 1.4;
+  max-width: 30ch;
+  color: var(--text);
+}
+.flow-caption { font-size: var(--fs-card-p); color: var(--text-dim); margin-top: 18px; }
+
+/* ---------- fragments (Computacenter motion tokens) ---------- */
+.reveal .fragment.fade-up { opacity: 0; transform: translateY(16px); transition: all 400ms cubic-bezier(.2,.7,.2,1); }
+.reveal .fragment.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ---------- misc ---------- */
+.reveal .progress { color: var(--horizon); height: 4px; }
+.reveal .controls { color: rgba(255,255,255,.5); }
