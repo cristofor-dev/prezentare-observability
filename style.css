@@ -355,6 +355,7 @@ html, body { background: var(--foundation); }
 /* ---------- logo lockup ---------- */
 .logo {
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
   gap: 12px;
   font-weight: 600;
