@@ -349,8 +349,28 @@ html, body { background: var(--foundation); }
 /* ---------- section dividers / title / final ---------- */
 .title-slide { display: flex; flex-direction: column; justify-content: center; height: 100%; }
 .title-slide h1 { margin-bottom: .15em; }
-.title-slide .subtitle { font-size: var(--fs-body); margin-top: 6px; }
+.title-slide .subtitle { font-size: var(--fs-body); margin-top: 6px; max-width: 700px; }
 .title-orbit { position: absolute; right: 4%; top: 50%; transform: translateY(-50%); opacity: .9; }
+
+/* ---------- logo lockup ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: var(--fs-small);
+  letter-spacing: .04em;
+  color: var(--text);
+  margin-bottom: 36px;
+}
+.logo .mark { width: 30px; height: 30px; flex: none; color: var(--horizon); }
+
+.title-footer {
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+  margin-top: 44px;
+  letter-spacing: .02em;
+}
 
 .center-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; height: 100%; }
 .big-statement, .lead {
